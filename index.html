@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>emma's christmas corner ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #873746;
+  --dark-red: #351923;
+  --green: #a66b70;
+  --cream: #ead8d9;
+  --paper: #fff9f8;
+  --gold: #c5a16b;
+  --ink: #482a32;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 16px 45px;
+  background: var(--dark-red);
+  color: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "✦  ✧  ❄  ✧  ✦  ❄  ✧";
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 13px;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: var(--cream);
+  margin: 0 0 8px;
+}
+
+.header p {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.ribbon {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 16px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.gift-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.gift-card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 14px;
+  min-height: 125px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 5px 0 rgba(0,0,0,.2);
+}
+
+.gift-card:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.gift-card:hover {
+  transform: translateY(-3px);
+}
+
+.gift-card .emoji {
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.gift-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  margin: 0;
+}
+
+.gift-card small {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #80654f;
+}
+
+.reasons-card {
+  grid-row: span 2;
+  min-height: 265px;
+  background: var(--red);
+  color: var(--cream);
+}
+
+.reasons-card small {
+  color: var(--cream);
+  opacity: .8;
+}
+
+.gift-card:last-child {
+  grid-column: 2;
+}
+
+.footer {
+  text-align: center;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+#giftPanel {
+  display: none;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 24px 19px;
+  margin-top: 22px;
+  border: 2px solid var(--gold);
+  animation: appear .25s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#giftPanel h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--red);
+  text-align: center;
+  font-size: 24px;
+  margin-top: 0;
+}
+
+#giftContent {
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.back-button {
+  display: block;
+  margin: 22px auto 0;
+  background: var(--red);
+  color: var(--cream);
+  border: none;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.reason-card {
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 13px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.reason-card span {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.reason-card p {
+  margin: 0;
+}
+
+.reasons-ending {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.movie-item {
+  padding: 11px;
+  border-bottom: 1px solid #e5d4ba;
+}
+
+.photo-placeholder {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 30px 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.letter-body p {
+  margin-bottom: 17px;
+}
+
+.letter-greeting,
+.letter-signoff {
+  font-family: 'Playfair Display', serif;
+  color: var(--red);
+}
+
+@media(max-width: 360px) {
+  .header h1 { font-size: 28px; }
+  .gift-card h3 { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <h1>emma's christmas corner ♡</h1>
+    <p>a little something just for you</p>
+    <div class="ribbon">♡ A LITTLE CHRISTMAS PRESENT ♡</div>
+  </header>
+
+  <main class="gift-layout">
+
+    <div class="gift-card reasons-card" onclick="openGift('reasons')">
+      <div class="emoji">🎁</div>
+      <h3>25 little reasons</h3>
+      <small>+ love you ♡</small>
+    </div>
+
+    <div class="gift-card" onclick="openGift('movies')">
+      <div class="emoji">🎬</div>
+      <h3>movie night</h3>
+      <small>a little watchlist</small>
+    </div>
+
+    <div class="gift-card" onclick="openGift('photo1')">
+      <div class="emoji">📸</div>
+      <h3>a little memory</h3>
+      <small>picture one</small>
+    </div>
+
+    <div class="gift-card" onclick="openGift('photo2')">
+      <div class="emoji">🤎</div>
+      <h3>another one</h3>
+      <small>picture two</small>
+    </div>
+
+    <div class="gift-card" onclick="openGift('photo3')">
+      <div class="emoji">✨</div>
+      <h3>one more</h3>
+      <small>picture three</small>
+    </div>
+
+    <div class="gift-card" onclick="openGift('letter')">
+      <div class="emoji">💌</div>
+      <h3>a letter for you</h3>
+      <small>open when ready</small>
+    </div>
+
+  </main>
+
+  <section id="giftPanel">
+    <h2 id="giftTitle"></h2>
+    <div id="giftContent"></div>
+    <button class="back-button" onclick="closeGift()">← back to presents</button>
+  </section>
+
+  <footer class="footer">
+    made with love, jasmine ♡
+  </footer>
+
+</div>
+
+<script>
+
+const gifts = {
+
+  reasons: {
+    title: "25 little reasons i love you ♡",
+    text: "your 25 reasons will go here."
+  },
+
+  movies: {
+    title: "movie night 🎬",
+    text: "your Christmas movie list will go here."
+  },
+
+  photo1: {
+    title: "a little memory ♡",
+    text: "picture one will go here."
+  },
+
+  photo2: {
+    title: "another little memory ♡",
+    text: "picture two will go here."
+  },
+
+  photo3: {
+    title: "one more ♡",
+    text: "picture three will go here."
+  },
+
+  letter: {
+    title: "a letter for you 💌",
+    text: "your Christmas letter will go here."
+  }
+
+};
+
+function openGift(name) {
+  const gift = gifts[name];
+
+  document.getElementById("giftTitle").textContent = gift.title;
+
+  document.getElementById("giftContent").innerHTML =
+    gift.html || `<p>${gift.text.replace(/\n/g, "<br>")}</p>`;
+
+  document.getElementById("giftPanel").style.display = "block";
+
+  document.getElementById("giftPanel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function closeGift() {
+  document.getElementById("giftPanel").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+</script>
+
+</body>
+</html>
